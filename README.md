@@ -7,6 +7,7 @@ import lines:
 | Module | Upstream | Version | License |
 | --- | --- | --- | --- |
 | `pboot.typing` | typing_extensions | 4.16.0 | PSF-2.0 |
+| `pboot.typing.annotated_types` | annotated_types | 0.8.0 | MIT |
 | `pboot.typing.doc` | annotated_doc | 0.0.7 | MIT |
 | `pboot.typing.inspection` | typing_inspection | 0.4.5 | MIT |
 
@@ -18,8 +19,8 @@ single-module release, so `diff` against it still works.
 
 ## Why one package
 
-`typing_extensions` is a single module, `typing_inspection` three files,
-`annotated_doc` two files and thirty-nine lines. Keeping them as three separate
+`typing_extensions` is a single module, `annotated_types` another 416 lines,
+`typing_inspection` three files, `annotated_doc` two files and thirty-nine lines. Keeping them as three separate
 distributions costs three PyPI projects, three release flows and three version
 pins for code that only the pboot packages consume. Keeping them *out* of pboot
 would force pboot, pboot-kernel and pboot-validator to vendor three private

@@ -1,6 +1,14 @@
 pboot-typing
 ============
 
+Version 1.1.0
+-------------
+
+annotated_types 0.8.0 joins the package as ``pboot.typing.annotated_types``,
+copied verbatim: it only imports the standard library, so nothing had to
+change. pboot-validator used twelve names from it (``Gt``, ``Len``,
+``Predicate``, the ``GroupedMetadata`` machinery) and was the only consumer.
+
 Version 1.0.0
 -------------
 

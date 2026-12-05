@@ -1,6 +1,6 @@
 [project]
 name = "pboot-typing"
-version = "1.0.0"
+version = "1.1.0"
 description = "The typing backports and introspection helpers pboot is built on."
 readme = "README.md"
 license = "PSF-2.0 AND MIT"

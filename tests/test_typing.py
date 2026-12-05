@@ -26,7 +26,7 @@ def test_star_import_is_all() -> None:
 
 
 def test_version_is_a_string() -> None:
-    assert te.__version__ == "1.0.0"
+    assert te.__version__ == "1.1.0"
 
 
 def test_backport_behaves_like_the_stdlib_where_it_overlaps() -> None:
@@ -109,3 +109,17 @@ def test_union_origin_is_detected() -> None:
 
 def test_literal_is_shared_with_typing() -> None:
     assert te.get_origin(Literal["a"]) is Literal
+
+def test_annotated_types_are_reexported_verbatim() -> None:
+    from pboot.typing.annotated_types import Gt, Len, Predicate
+
+    assert Gt(1).gt == 1
+    assert Len(2, 4).min_length == 2
+    assert Predicate(str.islower).func is str.islower
+
+
+def test_annotated_types_grouped_metadata_is_iterable() -> None:
+    from pboot.typing.annotated_types import Interval
+
+    interval = Interval(ge=0, le=10)
+    assert [type(item).__name__ for item in interval] == ["Ge", "Le"]
