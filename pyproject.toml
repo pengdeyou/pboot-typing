@@ -1,0 +1,54 @@
+[project]
+name = "pboot-typing"
+version = "1.0.0"
+description = "The typing backports and introspection helpers pboot is built on."
+readme = "README.md"
+license = "PSF-2.0 AND MIT"
+license-files = ["LICENSE.*"]
+maintainers = [{name = "pboot-org"}]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=9.1.1"]
+
+[project.urls]
+Source = "https://gitee.com/pboot-org/pboot-typing"
+Homepage = "https://gitee.com/pboot-org/pboot"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/pboot/typing/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/pboot/typing"]
+sources = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "FA", "UP", "RUF100"]
+ignore = ["UP031"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/pboot/typing/_backport.py" = ["E", "F", "I", "UP", "RUF100"]
+"src/pboot/typing/inspection/*" = ["E", "F", "I", "UP", "RUF100"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# 开发机 venv 里装了 pytest-asyncio，它在 configure 阶段发 DeprecationWarning，
+# 上面的 filterwarnings=error 会把它升级成 INTERNALERROR。这个包不用它。
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-rXs --strict-config --strict-markers"
+filterwarnings = ["error"]
