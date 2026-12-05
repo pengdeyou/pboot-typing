@@ -9,7 +9,7 @@ from dataclasses import InitVar
 from enum import Enum, IntEnum, auto
 from typing import Any, Literal, NamedTuple, TypeAlias, cast
 
-from pboot.typing import assert_never, get_args, get_origin  # noqa: UP035
+from pboot_web.typing import assert_never, get_args, get_origin  # noqa: UP035
 
 from . import typing_objects
 

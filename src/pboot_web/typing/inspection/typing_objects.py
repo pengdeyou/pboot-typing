@@ -15,8 +15,8 @@ from textwrap import dedent
 from types import FunctionType, GenericAlias, NoneType
 from typing import Any, Final
 
-import pboot.typing as typing_extensions
-from pboot.typing import LiteralString, TypeAliasType, TypeIs, deprecated
+import pboot_web.typing as typing_extensions
+from pboot_web.typing import LiteralString, TypeAliasType, TypeIs, deprecated
 
 __all__ = (
     'DEPRECATED_ALIASES',
@@ -67,7 +67,7 @@ def _compile_identity_check_function(member: LiteralString, function_name: Liter
 
     ```pycon
     >>> from typing import Literal as t_Literal
-    >>> from pboot.typing import Literal as te_Literal, get_origin
+    >>> from pboot_web.typing import Literal as te_Literal, get_origin
 
     >>> t_Literal is te_Literal
     False

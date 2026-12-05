@@ -2,9 +2,9 @@ from typing import Annotated, Any, List, Literal, Optional, Union
 
 import pytest
 
-import pboot.typing as te
-from pboot.typing.doc import Doc
-from pboot.typing.inspection.introspection import (
+import pboot_web.typing as te
+from pboot_web.typing.doc import Doc
+from pboot_web.typing.inspection.introspection import (
     AnnotationSource,
     ForbiddenQualifier,
     get_literal_values,
@@ -20,13 +20,13 @@ def test_every_exported_name_resolves() -> None:
 
 def test_star_import_is_all() -> None:
     namespace: dict[str, Any] = {}
-    exec("from pboot.typing import *", namespace)
+    exec("from pboot_web.typing import *", namespace)
     exported = {name for name in namespace if not name.startswith("__")}
     assert exported == set(te.__all__)
 
 
 def test_version_is_a_string() -> None:
-    assert te.__version__ == "1.1.0"
+    assert te.__version__ == "2.0.0"
 
 
 def test_backport_behaves_like_the_stdlib_where_it_overlaps() -> None:
@@ -111,7 +111,7 @@ def test_literal_is_shared_with_typing() -> None:
     assert te.get_origin(Literal["a"]) is Literal
 
 def test_annotated_types_are_reexported_verbatim() -> None:
-    from pboot.typing.annotated_types import Gt, Len, Predicate
+    from pboot_web.typing.annotated_types import Gt, Len, Predicate
 
     assert Gt(1).gt == 1
     assert Len(2, 4).min_length == 2
@@ -119,7 +119,7 @@ def test_annotated_types_are_reexported_verbatim() -> None:
 
 
 def test_annotated_types_grouped_metadata_is_iterable() -> None:
-    from pboot.typing.annotated_types import Interval
+    from pboot_web.typing.annotated_types import Interval
 
     interval = Interval(ge=0, le=10)
     assert [type(item).__name__ for item in interval] == ["Ge", "Le"]

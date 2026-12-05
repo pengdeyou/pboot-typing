@@ -1,7 +1,7 @@
 [project]
 name = "pboot-typing"
-version = "1.1.0"
-description = "The typing backports and introspection helpers pboot is built on."
+version = "2.0.0"
+description = "The typing backports and introspection helpers pboot-web is built on."
 readme = "README.md"
 license = "PSF-2.0 AND MIT"
 license-files = ["LICENSE.*"]
@@ -28,10 +28,10 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.version]
-path = "src/pboot/typing/__init__.py"
+path = "src/pboot_web/typing/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-only-include = ["src/pboot/typing"]
+only-include = ["src/pboot_web/typing"]
 sources = ["src"]
 
 [tool.ruff]
@@ -42,8 +42,8 @@ select = ["E", "F", "I", "FA", "UP", "RUF100"]
 ignore = ["UP031"]
 
 [tool.ruff.lint.per-file-ignores]
-"src/pboot/typing/_backport.py" = ["E", "F", "I", "UP", "RUF100"]
-"src/pboot/typing/inspection/*" = ["E", "F", "I", "UP", "RUF100"]
+"src/pboot_web/typing/_backport.py" = ["E", "F", "I", "UP", "RUF100"]
+"src/pboot_web/typing/inspection/*" = ["E", "F", "I", "UP", "RUF100"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

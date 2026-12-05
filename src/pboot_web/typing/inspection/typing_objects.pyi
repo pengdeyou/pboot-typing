@@ -10,7 +10,7 @@ variants, if they exists and are different.
 import sys
 from typing import Any, Final, ForwardRef, NewType, TypeVar
 
-from pboot.typing import ParamSpec, ParamSpecArgs, ParamSpecKwargs, TypeAliasType, TypeIs, TypeVarTuple, deprecated
+from pboot_web.typing import ParamSpec, ParamSpecArgs, ParamSpecKwargs, TypeAliasType, TypeIs, TypeVarTuple, deprecated
 
 __all__ = [
     'DEPRECATED_ALIASES',
