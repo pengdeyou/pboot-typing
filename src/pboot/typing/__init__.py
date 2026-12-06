@@ -1,17 +1,16 @@
 """The type-system helpers the pboot stack is written against.
 
-Three upstream projects live here, unmodified except for their import lines:
+Four cooperating layers sit behind one import path:
 
 ======================  ==============================================
-``pboot.typing``        typing_extensions 4.16.0 (PSF-2.0)
-``pboot.typing.doc``    annotated_doc 0.0.7 (MIT)
-``pboot.typing.annotated_types``  annotated_types 0.8.0 (MIT)
-``pboot.typing.inspection``  typing_inspection 0.4.5 (MIT)
+``pboot.typing``        backport layer for newer typing constructs (PSF-2.0)
+``pboot.typing.doc``    documentation-string metadata (MIT)
+``pboot.typing.annotated_types``  annotation constraints (MIT)
+``pboot.typing.inspection``  runtime type introspection (MIT)
 ======================  ==============================================
 
-Everything typing_extensions exports is re-exported from this package, so
-``from pboot.typing import Self`` replaces ``from typing_extensions import
-Self`` without further changes.
+Everything the backport layer exports is re-exported here, so a single
+``from pboot.typing import Self`` covers the whole typing surface.
 """
 
 from ._backport import *  # noqa: F403
